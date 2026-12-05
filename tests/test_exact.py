@@ -23,7 +23,7 @@ class ExactRevisionTests(unittest.TestCase):
         self.phi = Not(self.q)
 
 
-    def manual_example_has_two_minimal_conflict_kernels(self):
+    def test_manual_example_has_two_minimal_conflict_kernels(self):
         kernels = conflict_kernels(self.base, self.phi)
         actual = {frozenset(kernel) for kernel in kernels}
         excepted = {
@@ -32,13 +32,13 @@ class ExactRevisionTests(unittest.TestCase):
         } 
         self.assertEqual(actual, excepted)
 
-    def rest_each_kernel_is_minimal(self):
+    def test_each_kernel_is_minimal(self):
         kernels = conflict_kernels(self.base, self.phi)
         for kernel in kernels:
             self.assertFalse(is_satisfiable(kernel + (self.phi,)))
             for index in range(len(kernel)):
                 proper_subset = kernel[:index] + kernel[index +1 :]
-                self.assertTrue(is_satisfiable(proper_subset + self.phi))
+                self.assertTrue(is_satisfiable(proper_subset + (self.phi,)))
 
     def test_uniform_cost_prefers_deleting_the_shared_rule(self):
         kernels = conflict_kernels(self.base, self.phi)
